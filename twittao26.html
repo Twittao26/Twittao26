@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TWITTAO26 — Pronostici</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c28;
+    --border: #2a2a3d;
+    --accent: #f5c518;
+    --accent2: #e8433a;
+    --accent3: #3ad8a4;
+    --text: #e8e8f0;
+    --text-dim: #888899;
+    --text-dimmer: #555566;
+    --gold: #f5c518;
+    --silver: #b0b8c8;
+    --bronze: #cd7f32;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(245,197,24,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(232,67,58,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(58,216,164,0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; }
+
+  /* ===== HEADER ===== */
+  header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 24px;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 16px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(245,197,24,0.4);
+    white-space: nowrap;
+  }
+
+  .logo span { color: var(--text-dim); font-size: 16px; letter-spacing: 2px; margin-left: 6px; }
+
+  nav { display: flex; gap: 4px; }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  .nav-btn.active { color: var(--accent); }
+
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+
+  .user-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 14px 5px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .user-pill:hover { border-color: var(--accent); }
+
+  .avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: #000;
+  }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn-primary:hover { background: #ffd240; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-danger {
+    background: var(--accent2);
+    color: #fff;
+  }
+
+  .btn-sm { padding: 5px 12px; font-size: 12px; }
+
+  /* ===== MAIN ===== */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ===== DASHBOARD HERO ===== */
+  .dashboard-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dashboard-hero::before {
+    content: '⚽';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    font-size: 180px;
+    opacity: 0.04;
+    transform: rotate(-15deg);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    letter-spacing: 4px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero-title .highlight { color: var(--accent); }
+
+  .hero-sub {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  /* ===== POINTS SYSTEM CARD ===== */
+  .points-system {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 32px;
+  }
+
+  .points-system-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .phase-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .phase-tab {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .phase-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .phase-tab.active { background: rgba(245,197,24,0.12); border-color: var(--accent); color: var(--accent); }
+
+  .phase-content { display: none; }
+  .phase-content.active { display: block; }
+
+  .phase-pot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,197,24,0.08);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .points-grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  .points-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .points-row .pts-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(58,216,164,0.1);
+    border: 1px solid rgba(58,216,164,0.25);
+    color: var(--accent3);
+    border-radius: 4px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .pts-badge.double { background: rgba(245,197,24,0.1); border-color: rgba(245,197,24,0.3); color: var(--accent); }
+  .pts-badge.triple { background: rgba(232,67,58,0.1); border-color: rgba(232,67,58,0.3); color: var(--accent2); }
+
+  .points-row .pts-label { color: var(--text); line-height: 1.5; }
+
+  .rule-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(232,67,58,0.06);
+    border: 1px solid rgba(232,67,58,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  .rule-note .icon { color: var(--accent2); flex-shrink: 0; margin-top: 1px; }
+
+  .rule-note.info {
+    background: rgba(58,216,164,0.05);
+    border-color: rgba(58,216,164,0.2);
+  }
+
+  .rule-note.info .icon { color: var(--accent3); }
+
+  .rule-note.warn {
+    background: rgba(245,197,24,0.06);
+    border-color: rgba(245,197,24,0.2);
+  }
+
+  .rule-note.warn .icon { color: var(--accent); }
+
+  /* ===== PENALTY SECTION ===== */
+  .penalty-section {
+    border: 1px solid rgba(232,67,58,0.3);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    background: rgba(232,67,58,0.04);
+  }
+
+  .penalty-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--accent2);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== COUNTDOWN BANNER ===== */
+  .countdown-banner {
+    background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(232,67,58,0.05));
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .countdown-label { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+  .countdown-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+
+  /* ===== STATS ROW ===== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .stat-card .stat-label { font-size: 11px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .stat-card .stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px; color: var(--text); }
+  .stat-card .stat-sub { font-size: 11px; color: var(--text-dimmer); margin-top: 4px; }
+
+  /* ===== LEADERBOARD ===== */
+  .leaderboard { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+
+  .leaderboard-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .leaderboard-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lb-row {
+    display: flex;
+    align-items: center;
+    padding: 14px 24px;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    cursor: default;
+  }
+
+  .lb-row:last-child { border-bottom: none; }
+  .lb-row:hover { background: var(--surface2); }
+  .lb-row.me { background: rgba(245,197,24,0.05); }
+
+  .lb-rank {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    width: 28px;
+    text-align: center;
+    color: var(--text-dimmer);
+    flex-shrink: 0;
+  }
+
+  .lb-rank.gold { color: var(--gold); }
+  .lb-rank.silver { color: var(--silver); }
+  .lb-rank.bronze { color: var(--bronze); }
+
+  .lb-medal { font-size: 16px; }
+
+  .lb-name { flex: 1; font-weight: 500; font-size: 14px; }
+  .lb-name .lb-you { font-size: 10px; color: var(--accent); font-weight: 600; background: rgba(245,197,24,0.12); border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+
+  .lb-pts {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .lb-winner {
+    font-size: 11px;
+    color: var(--text-dimmer);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ===== MATCH CARDS ===== */
+  .matches-section { margin-bottom: 24px; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .match-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    transition: border-color 0.2s;
+  }
+
+  .match-card:hover { border-color: rgba(245,197,24,0.3); }
+  .match-card.locked { opacity: 0.6; }
+
+  .match-team {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .match-team.right { text-align: right; }
+
+  .team-name { font-weight: 600; font-size: 15px; }
+  .team-flag { font-size: 20px; }
+
+  .match-center { text-align: center; }
+  .match-time { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-dim); }
+  .match-date { font-size: 11px; color: var(--text-dimmer); margin-top: 2px; }
+  .match-status { font-size: 10px; font-weight: 600; letter-spacing: 1px; }
+  .status-open { color: var(--accent3); }
+  .status-closed { color: var(--accent2); }
+  .status-live { color: var(--accent); animation: pulse-text 1s ease-in-out infinite; }
+
+  @keyframes pulse-text { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  .match-score { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; color: var(--text); }
+
+  /* ===== PRONOSTICO MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modal-in 0.25s ease;
+  }
+
+  @keyframes modal-in { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; color: var(--accent); }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--text); }
+
+  .modal-body { padding: 24px; }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus { border-color: var(--accent); }
+
+  .sign-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .sign-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .sign-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .sign-btn.selected { background: rgba(245,197,24,0.12); border-color: var(--accent); color: var(--accent); }
+
+  .result-inputs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .result-inputs input {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .result-sep { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--text-dim); text-align: center; }
+
+  .penalty-form {
+    display: none;
+    background: rgba(232,67,58,0.05);
+    border: 1px solid rgba(232,67,58,0.2);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .penalty-form.show { display: block; }
+
+  .marcatore-field { margin-top: 12px; }
+
+  .scorers-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+  .scorer-item {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .scorer-item input { flex: 1; }
+
+  .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  /* ===== VINCENTE FINALE ===== */
+  .winner-card {
+    background: linear-gradient(135deg, rgba(245,197,24,0.06), rgba(232,67,58,0.04));
+    border: 1px solid rgba(245,197,24,0.25);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .winner-card::before {
+    content: '🏆';
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    font-size: 48px;
+    opacity: 0.15;
+  }
+
+  .winner-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .winner-card-desc { font-size: 12px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6; }
+
+  .winner-reveal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .winner-hidden { color: var(--text-dim); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .winner-lock { font-size: 20px; }
+  .winner-submitted { color: var(--accent3); font-size: 13px; font-weight: 500; }
+
+  /* ===== AUTH SECTION ===== */
+  .auth-container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+  }
+
+  .auth-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .auth-subtitle { text-align: center; color: var(--text-dim); font-size: 13px; margin-bottom: 32px; }
+
+  .auth-tabs { display: flex; background: var(--surface2); border-radius: 8px; padding: 4px; margin-bottom: 24px; gap: 4px; }
+
+  .auth-tab {
+    flex: 1;
+    padding: 8px;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .auth-tab.active { background: var(--surface); color: var(--text); }
+
+  .auth-form { display: none; }
+  .auth-form.active { display: block; }
+
+  .forgot-link {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+
+  .forgot-link:hover { text-decoration: underline; }
+
+  /* ===== ADMIN SECTION ===== */
+  .admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(232,67,58,0.1);
+    border: 1px solid rgba(232,67,58,0.3);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+  .admin-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .admin-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .result-entry {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .result-entry input { text-align: center; font-family: 'DM Mono', monospace; font-size: 16px; }
+
+  select.form-input { appearance: none; cursor: pointer; }
+
+  /* ===== BACKUP SECTION ===== */
+  .backup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+
+  .backup-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent3);
+    box-shadow: 0 0 6px var(--accent3);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ===== KNOCKOUT BRACKET ===== */
+  .bracket-container {
+    overflow-x: auto;
+    padding-bottom: 16px;
+  }
+
+  .bracket-notice {
+    background: rgba(58,216,164,0.06);
+    border: 1px solid rgba(58,216,164,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .knockout-grid {
+    display: flex;
+    gap: 0;
+    min-width: 800px;
+  }
+
+  .ko-round {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 8px;
+  }
+
+  .ko-round-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .ko-match {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 4px 0;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .ko-match:hover { border-color: rgba(245,197,24,0.4); }
+
+  .ko-team {
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ko-team:last-child { border-bottom: none; }
+  .ko-team.winner { color: var(--accent); background: rgba(245,197,24,0.06); }
+
+  .ko-team-score {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .ko-tbd { color: var(--text-dimmer); font-size: 11px; font-style: italic; }
+
+  /* ===== PRONOSTICI LIST ===== */
+  .pronostico-list-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .pron-user { font-weight: 600; min-width: 100px; }
+  .pron-prediction { flex: 1; }
+  .pron-sign { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; }
+  .sign-1 { color: var(--accent3); }
+  .sign-x { color: var(--accent); }
+  .sign-2 { color: var(--accent2); }
+  .pron-time { font-size: 11px; color: var(--text-dimmer); font-family: 'DM Mono', monospace; white-space: nowrap; }
+
+  /* ===== TOAST ===== */
+  .toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .toast {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    animation: toast-in 0.3s ease;
+    pointer-events: auto;
+    max-width: 320px;
+  }
+
+  .toast.success { border-color: rgba(58,216,164,0.4); color: var(--accent3); }
+  .toast.error { border-color: rgba(232,67,58,0.4); color: var(--accent2); }
+  .toast.info { border-color: rgba(245,197,24,0.4); color: var(--accent); }
+
+  @keyframes toast-in { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+
+  /* ===== LIVE TAG ===== */
+  .live-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: pulse-dot 1s ease-in-out infinite;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .header-inner { flex-wrap: wrap; height: auto; padding: 10px 0; gap: 8px; }
+    nav { display: none; }
+    .mobile-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 100;
+      padding: 8px;
+      gap: 4px;
+    }
+    .mobile-nav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s;
+    }
+    .mobile-nav-btn.active { color: var(--accent); background: rgba(245,197,24,0.08); }
+    .mobile-nav-btn .ico { font-size: 18px; }
+    main { padding: 20px 14px 100px; }
+    .dashboard-hero { padding: 24px 20px; }
+    .hero-title { font-size: 40px; }
+    .match-card { grid-template-columns: 1fr; text-align: center; }
+    .match-team.right { text-align: center; }
+    .admin-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (min-width: 769px) { .mobile-nav { display: none; } }
+
+  /* ===== DIVIDER ===== */
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+  /* ===== PILL ===== */
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .pill-green { background: rgba(58,216,164,0.1); color: var(--accent3); border: 1px solid rgba(58,216,164,0.25); }
+  .pill-red { background: rgba(232,67,58,0.1); color: var(--accent2); border: 1px solid rgba(232,67,58,0.25); }
+  .pill-yellow { background: rgba(245,197,24,0.1); color: var(--accent); border: 1px solid rgba(245,197,24,0.25); }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state { text-align: center; padding: 48px 24px; color: var(--text-dimmer); }
+  .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state h3 { font-size: 16px; color: var(--text-dim); margin-bottom: 6px; }
+  .empty-state p { font-size: 13px; }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-dimmer); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">TWITTAO<span>26</span></div>
+    <nav id="main-nav">
+      <button class="nav-btn active" onclick="showSection('dashboard', this)">🏠 Home</button>
+      <button class="nav-btn" onclick="showSection('pronostici', this)">⚽ Pronostici</button>
+      <button class="nav-btn" onclick="showSection('classifica', this)">🏆 Classifica</button>
+      <button class="nav-btn" onclick="showSection('eliminatorie', this)">⚙️ Eliminatorie</button>
+      <button class="nav-btn" onclick="showSection('backup', this)">☁️ Backup</button>
+      <button class="nav-btn admin-only" onclick="showSection('admin', this)" style="display:none">🔧 Admin</button>
+    </nav>
+    <div class="header-actions">
+      <div id="auth-buttons">
+        <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Accedi</button>
+        <button class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Registrati</button>
+      </div>
+      <div id="user-pill" style="display:none" class="user-pill" onclick="showSection('account', document.querySelector('.nav-btn'))">
+        <div class="avatar" id="user-avatar">?</div>
+        <span id="user-name-pill">Utente</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+  <button class="mobile-nav-btn active" onclick="showSection('dashboard', this)"><span class="ico">🏠</span>Home</button>
+  <button class="mobile-nav-btn" onclick="showSection('pronostici', this)"><span class="ico">⚽</span>Pronos</button>
+  <button class="mobile-nav-btn" onclick="showSection('classifica', this)"><span class="ico">🏆</span>Classifica</button>
+  <button class="mobile-nav-btn" onclick="showSection('eliminatorie', this)"><span class="ico">⚙️</span>Elim.</button>
+  <button class="mobile-nav-btn" onclick="showSection('backup', this)"><span class="ico">☁️</span>Backup</button>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section id="s-dashboard" class="section active">
+
+    <!-- HERO -->
+    <div class="dashboard-hero">
+      <div class="hero-badge">🏆 Mondiale 2026</div>
+      <h1 class="hero-title">SISTEMA PUNTI<br><span class="highlight">TWITTAO26</span></h1>
+      <p class="hero-sub">Pronostici calcistici per il Campionato del Mondo 2026. Ogni partita mette in palio punti reali — più sei preciso, più guadagni.</p>
+    </div>
+
+    <!-- VINCENTE FINALE CARD -->
+    <div class="winner-card" id="winner-section">
+      <div class="winner-card-title">🏆 Pronostico Vincente Finale</div>
+      <div class="winner-card-desc">
+        Inserisci la tua previsione sulla squadra vincitrice del Mondiale. Il pronostico resterà segreto e verrà pubblicato per tutti <strong>1 minuto dopo l'inizio del primo sedicesimo di finale</strong>.<br>
+        Puoi modificarlo fino a quel momento — poi verrà bloccato.
+      </div>
+      <div class="winner-reveal" id="winner-reveal-box">
+        <div class="winner-hidden" id="winner-locked-msg">
+          <span class="winner-lock">🔒</span>
+          <span id="winner-status-text">Inserisci il tuo pronostico sulla vincente finale</span>
+        </div>
+        <div id="winner-submitted-info" style="display:none">
+          <span class="winner-submitted">✅ <strong id="winner-team-display">—</strong></span>
+          <span style="font-size:11px; color:var(--text-dimmer); font-family:'DM Mono',monospace;" id="winner-submitted-at"></span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="winner-btn" onclick="openWinnerModal()">Inserisci</button>
+      </div>
+      <div id="winner-public-list" style="margin-top:16px; display:none">
+        <div style="font-size:11px; color:var(--text-dim); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px">Pronostici vincente finale — tutti</div>
+        <div id="winner-list-container"></div>
+      </div>
+    </div>
+
+    <!-- SISTEMA PUNTI -->
+    <div class="points-system">
+      <div class="points-system-title">📋 Sistema di Punteggio per Fase</div>
+
+      <div class="phase-tabs">
+        <button class="phase-tab active" onclick="showPhase('gironi', this)">Fase a Gironi</button>
+        <button class="phase-tab" onclick="showPhase('sedicesimi', this)">Sedicesimi</button>
+        <button class="phase-tab" onclick="showPhase('ottavi', this)">Ottavi</button>
+        <button class="phase-tab" onclick="showPhase('quarti', this)">Quarti</button>
+        <button class="phase-tab" onclick="showPhase('semifinali', this)">Semifinali</button>
+        <button class="phase-tab" onclick="showPhase('finale', this)">Finale</button>
+      </div>
+
+      <!-- GIRONI -->
+      <div class="phase-content active" id="phase-gironi">
+        <div class="phase-pot">🏆 Montepremi: 40 punti per partita</div>
+        <div class="points-grid">
+          <div class="points-row"><span class="pts-badge">40/N</span><span class="pts-label"><strong>Solo segno (1/X/2)</strong> — indovini solo chi vince/pareggia</span></div>
+          <div class="points-row"><span class="pts-badge double">40/N × 2</span><span class="pts-label"><strong>Segno + risultato esatto</strong> — indovini sia il segno che il punteggio finale</span></div>
+          <div class="points-row"><span class="pts-badge">40/N +2</span><span class="pts-label"><strong>Segno + marcatore su azione</strong> — indovini il segno e il marcatore (gol su azione)</span></div>
+          <div class="points-row"><span class="pts-badge">40/N +1</span><span class="pts-label"><strong>Segno + marcatore su rigore</strong> — indovini il segno e il marcatore (gol su rigore)</span></div>
+          <div class="points-row"><span class="pts-badge double">40/N×2 +2</span><span class="pts-label"><strong>Risultato esatto + marcatore su azione</strong> — massimo bonus: punteggio preciso e marcatore in rete su azione</span></div>
+          <div class="points-row"><span class="pts-badge double">40/N×2 +1</span><span class="pts-label"><strong>Risultato esatto + marcatore su rigore</strong> — punteggio preciso e marcatore in rete su rigore</span></div>
+        </div>
+        <div class="rule-note warn">
+          <span class="icon">⚠️</span>
+          <span>La distinzione <strong>azione/rigore</strong> per il marcatore è disponibile solo nella sezione inserimento risultati (admin) — non nel modulo di pronostico. Il tipo marcatore viene attribuito automaticamente.</span>
+        </div>
+        <div class="rule-note">
+          <span class="icon">⏰</span>
+          <span>I pronostici si chiudono automaticamente <strong>1 minuto prima del calcio d'inizio</strong> di ogni partita. Trascorso il tempo non è più possibile inserire o modificare il pronostico.</span>
+        </div>
+      </div>
+
+      <!-- SEDICESIMI -->
+      <div class="phase-content" id="phase-sedicesimi">
+        <div class="phase-pot">🏆 Montepremi: 40 punti per partita</div>
+        <div class="points-grid">
+          <div class="points-row"><span class="pts-badge">40/N</span><span class="pts-label"><strong>Segno esatto</strong> (1/X/2 ai supplementari)</span></div>
+          <div class="points-row"><span class="pts-badge double">40/N × 2</span><span class="pts-label"><strong>Risultato esatto</strong> (al termine dei 90 minuti)</span></div>
+          <div class="points-row"><span class="pts-badge triple">40/N × 3</span><span class="pts-label"><strong>Rigori — pronostico esatto</strong> (risultato della serie penalty)</span></div>
+          <div class="points-row"><span class="pts-badge">+4</span><span class="pts-label"><strong>Bonus marcatore su azione</strong></span></div>
+          <div class="points-row"><span class="pts-badge">+2</span><span class="pts-label"><strong>Bonus marcatore su rigore</strong></span></div>
+        </div>
+        <div class="penalty-section">
+          <div class="penalty-title">🥅 Regola Rigori</div>
+          <div class="rule-note" style="margin-top:0; border:none; background:transparent; padding:0">
+            <span class="icon">ℹ️</span>
+            <span>
+              Dai sedicesimi in poi, se pronostichi il <strong>pareggio (X)</strong>, devi compilare obbligatoriamente anche il modulo rigori.<br><br>
+              Il risultato esatto dei rigori è dato dalla somma dei soli tiri dal dischetto.<br>
+              <em>Esempio: Francia-Italia 2006 → Rigori 5-3 (Pirlo, Materazzi, De Rossi, Del Piero, Grosso — Wiltord, Abidal, Sagnol)</em><br><br>
+              ⚠️ Il risultato esatto si intende sempre al termine dei <strong>90 minuti</strong>. Supplementari non premiati.
+            </span>
+          </div>
+        </div>
+        <div class="rule-note">
+          <span class="icon">👁️</span>
+          <span>I pronostici dei sedicesimi non sono pubblici: vengono rivelati a tutti <strong>1 minuto dopo il calcio d'inizio</strong> della partita.</span>
+        </div>
+        <div class="rule-note">
+          <span class="icon">⏰</span>
+          <span>I pronostici si chiudono automaticamente <strong>1 minuto prima del calcio d'inizio</strong>.</span>
+        </div>
+      </div>
+
+      <!-- OTTAVI -->
+      <div class="phase-content" id="phase-ottavi">
+        <div class="phase-pot">🏆 Montepremi: 50 punti per partita</div>
+        <div class="points-grid">
+          <div class="points-row"><span class="pts-badge">50/N</span><span class="pts-label"><strong>Segno esatto</strong></span></div>
+          <div class="points-row"><span class="pts-badge double">50/N × 2</span><span class="pts-label"><strong>Risultato esatto</strong> (90 min)</span></div>
+          <div class="points-row"><span class="pts-badge triple">50/N × 3</span><span class="pts-label"><strong>Rigori — pronostico esatto</strong></span></div>
+          <div class="points-row"><span class="pts-badge">+4 / +2</span><span class="pts-label"><strong>Bonus marcatore</strong> (azione +4, rigore +2)</span></div>
+        </div>
+        <div class="rule-note warn"><span class="icon">🥅</span><span>Pronostico X = modulo rigori obbligatorio. Regole identiche ai sedicesimi.</span></div>
+        <div class="rule-note"><span class="icon">👁️</span><span>Pronostici rivelati 1 minuto dopo il fischio d'inizio.</span></div>
+      </div>
+
+      <!-- QUARTI -->
+      <div class="phase-content" id="phase-quarti">
+        <div class="phase-pot">🏆 Montepremi: 60 punti per partita</div>
+        <div class="points-grid">
+          <div class="points-row"><span class="pts-badge">60/N</span><span class="pts-label"><strong>Segno esatto</strong></span></div>
+          <div class="points-row"><span class="pts-badge double">60/N × 2</span><span class="pts-label"><strong>Risultato esatto</strong> (90 min)</span></div>
+          <div class="points-row"><span class="pts-badge triple">60/N × 3</span><span class="pts-label"><strong>Rigori — pronostico esatto</strong></span></div>
+          <div class="points-row"><span class="pts-badge">+4 / +2</span><span class="pts-label"><strong>Bonus marcatore</strong> (azione +4, rigore +2)</span></div>
+        </div>
+        <div class="rule-note warn"><span class="icon">🥅</span><span>Pronostico X = modulo rigori obbligatorio.</span></div>
+      </div>
+
+      <!-- SEMIFINALI -->
+      <div class="phase-content" id="phase-semifinali">
+        <div class="phase-pot">🏆 Montepremi: 70 punti per partita</div>
+        <div class="points-grid">
+          <div class="points-row"><span class="pts-badge">70/N</span><span class="pts-label"><strong>Segno esatto</strong></span></div>
+          <div class="points-row"><span class="pts-badge double">70/N × 2</span><span class="pts-label"><strong>Risultato esatto</strong> (90 min)</span></div>
+          <div class="points-row"><span class="pts-badge triple">70/N × 3</span><span class="pts-label"><strong>Rigori — pronostico esatto</strong></span></div>
+          <div class="points-row"><span class="pts-badge">+4 / +2</span><span class="pts-label"><strong>Bonus marcatore</strong> (azione +4, rigore +2)</span></div>
+        </div>
+        <div class="rule-note warn"><span class="icon">🥅</span><span>Pronostico X = modulo rigori obbligatorio.</span></div>
+      </div>
+
+      <!-- FINALE -->
+      <div class="phase-content" id="phase-finale">
+        <div class="phase-pot">🏆 Montepremi: 80 punti per partita</div>
+        <div class="points-grid">
+          <div class="points-row"><span class="pts-badge">80/N</span><span class="pts-label"><strong>Segno esatto</strong></span></div>
+          <div class="points-row"><span class="pts-badge double">80/N × 2</span><span class="pts-label"><strong>Risultato esatto</strong> (90 min)</span></div>
+          <div class="points-row"><span class="pts-badge triple">80/N × 3</span><span class="pts-label"><strong>Rigori — pronostico esatto</strong></span></div>
+          <div class="points-row"><span class="pts-badge">+4 / +2</span><span class="pts-label"><strong>Bonus marcatore</strong> (azione +4, rigore +2)</span></div>
+        </div>
+        <div class="rule-note warn"><span class="icon">🥅</span><span>Pronostico X = modulo rigori obbligatorio.</span></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Partecipanti</div>
+        <div class="stat-value" id="stat-users">—</div>
+        <div class="stat-sub">iscritti al torneo</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pronostici oggi</div>
+        <div class="stat-value" id="stat-today">—</div>
+        <div class="stat-sub">nelle ultime 24h</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Prossima partita</div>
+        <div class="stat-value" id="stat-next">—</div>
+        <div class="stat-sub" id="stat-next-teams">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Il tuo punteggio</div>
+        <div class="stat-value" id="stat-my-pts">—</div>
+        <div class="stat-sub" id="stat-my-rank">accedi per vedere</div>
+      </div>
+    </div>
+
+    <!-- PROSSIME PARTITE -->
+    <div class="matches-section">
+      <div class="section-title">⚽ Prossime Partite</div>
+      <div id="upcoming-matches">
+        <div class="empty-state"><div class="empty-icon">📅</div><h3>Nessuna partita imminente</h3><p>Le partite appariranno qui quando verrà pubblicato il calendario</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRONOSTICI ===== -->
+  <section id="s-pronostici" class="section">
+    <div class="section-title">⚽ I Tuoi Pronostici</div>
+    <div id="pronostici-content">
+      <div class="empty-state"><div class="empty-icon">🔐</div><h3>Accedi per vedere i tuoi pronostici</h3><p>Registrati o accedi per inserire i tuoi pronostici</p></div>
+    </div>
+  </section>
+
+  <!-- ===== CLASSIFICA ===== -->
+  <section id="s-classifica" class="section">
+    <div class="section-title">🏆 Classifica Generale</div>
+    <div class="leaderboard" id="leaderboard-container">
+      <div class="leaderboard-header">
+        <div class="leaderboard-title">🏆 Classifica</div>
+        <div style="font-size:12px; color:var(--text-dimmer)">Aggiornata in tempo reale</div>
+      </div>
+      <div id="lb-rows">
+        <div class="empty-state"><div class="empty-icon">📊</div><h3>Nessun dato</h3><p>La classifica si popolerà con le prime partite</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ELIMINATORIE ===== -->
+  <section id="s-eliminatorie" class="section">
+    <div class="section-title">⚙️ Fase Eliminatoria</div>
+    <div class="bracket-notice">
+      <span>🔄</span>
+      <span>Le squadre ammesse vengono aggiornate automaticamente dalle qualificazioni. I dati sono sincronizzati con le fonti ufficiali FIFA.</span>
+    </div>
+    <div class="bracket-container">
+      <div class="knockout-grid" id="knockout-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BACKUP ===== -->
+  <section id="s-backup" class="section">
+    <div class="section-title">☁️ Backup & Sincronizzazione</div>
+    <div class="backup-card">
+      <div style="font-weight:600; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
+        <span class="status-dot"></span> Stato sincronizzazione
+      </div>
+      <div class="backup-status" style="margin-bottom:14px;">Tutti i dati sono sincronizzati e accessibili da qualsiasi dispositivo</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="exportBackup()">⬇️ Scarica backup JSON</button>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('import-file').click()">⬆️ Importa backup</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
+      </div>
+    </div>
+    <div class="backup-card">
+      <div style="font-weight:600; margin-bottom:12px;">🔗 Link condivisibile</div>
+      <p style="font-size:13px; color:var(--text-dim); margin-bottom:12px;">Condividi questo link con tutti i partecipanti. Funziona su qualsiasi dispositivo, senza installazioni.</p>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <div class="form-input" style="flex:1; font-family:'DM Mono',monospace; font-size:12px; padding:8px 12px; cursor:text;" id="share-link">twittao26.app/g/xyz123</div>
+        <button class="btn btn-outline btn-sm" onclick="copyLink()">📋 Copia</button>
+      </div>
+    </div>
+    <div class="backup-card">
+      <div style="font-weight:600; margin-bottom:6px;">📱 Accesso multi-dispositivo</div>
+      <p style="font-size:13px; color:var(--text-dim); line-height:1.6;">I dati vengono salvati automaticamente. Puoi accedere dal browser su smartphone, tablet o computer usando lo stesso account. Non è necessario installare nulla.</p>
+    </div>
+  </section>
+
+  <!-- ===== ADMIN ===== -->
+  <section id="s-admin" class="section">
+    <div class="admin-badge">🔧 Pannello Admin</div>
+    <div class="section-title">Inserimento Risultati</div>
+    <div class="admin-grid" id="admin-results-grid">
+      <div class="empty-state"><div class="empty-icon">⚙️</div><h3>Nessuna partita da gestire</h3></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Gestione Utenti</div>
+    <div class="admin-card">
+      <div class="admin-card-title">👥 Utenti registrati</div>
+      <div id="admin-users-list">
+        <div class="empty-state" style="padding:20px"><h3>Nessun utente</h3></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Vincente Finale — Rivelazione</div>
+    <div class="admin-card">
+      <div class="admin-card-title">🏆 Gestione vincente finale</div>
+      <div id="admin-winner-section">
+        <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px">La rivelazione avviene automaticamente 1 minuto dopo l'inizio del primo sedicesimo di finale.</p>
+        <div id="admin-winner-list" style="margin-bottom:14px"></div>
+        <button class="btn btn-danger btn-sm" onclick="forceRevealWinner()">⚡ Rivela manualmente ora</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <div class="modal-title" id="auth-modal-title">Accedi</div>
+      <button class="modal-close" onclick="closeModal('auth-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Accedi</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Registrati</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-form active" id="form-login">
+        <div class="form-group">
+          <label class="form-label">Username o email</label>
+          <input type="text" class="form-input" id="login-user" placeholder="il tuo username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="login-pass" placeholder="••••••••">
+          <a class="forgot-link" onclick="showForgotPassword()">Password dimenticata?</a>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="doLogin()">Accedi</button>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-form" id="form-register">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-input" id="reg-user" placeholder="scegli un username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="reg-email" placeholder="email@esempio.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="reg-pass" placeholder="almeno 6 caratteri">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Conferma Password</label>
+          <input type="password" class="form-input" id="reg-pass2" placeholder="ripeti la password">
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="doRegister()">Crea account</button>
+      </div>
+
+      <!-- FORGOT PASSWORD -->
+      <div class="auth-form" id="form-forgot">
+        <p style="font-size:13px; color:var(--text-dim); margin-bottom:16px;">Inserisci la tua email e ti invieremo le istruzioni per resettare la password.</p>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="forgot-email" placeholder="email@esempio.com">
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="doForgotPassword()">Invia istruzioni</button>
+        <button class="btn btn-outline" style="width:100%; margin-top:8px" onclick="switchAuthTab('login')">← Torna al login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRONOSTICO MODAL -->
+<div class="modal-overlay" id="pron-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="pron-modal-title">Inserisci Pronostico</div>
+      <button class="modal-close" onclick="closeModal('pron-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center; padding: 8px 0 20px; font-size:22px" id="pron-match-header"></div>
+
+      <div class="form-group">
+        <label class="form-label">Segno</label>
+        <div class="sign-selector">
+          <button class="sign-btn" onclick="selectSign('1')">1</button>
+          <button class="sign-btn" onclick="selectSign('X')">X</button>
+          <button class="sign-btn" onclick="selectSign('2')">2</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="result-group">
+        <label class="form-label">Risultato esatto (opzionale)</label>
+        <div class="result-inputs">
+          <input type="number" class="form-input" id="score-home" min="0" max="30" placeholder="0">
+          <div class="result-sep">—</div>
+          <input type="number" class="form-input" id="score-away" min="0" max="30" placeholder="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Marcatore (opzionale)</label>
+        <input type="text" class="form-input" id="pron-scorer" placeholder="Nome giocatore">
+        <div style="font-size:11px; color:var(--text-dimmer); margin-top:5px">Il tipo (azione/rigore) viene assegnato dall'admin dopo la partita</div>
+      </div>
+
+      <!-- PENALTY FORM (shown only for X from round of 16 onwards) -->
+      <div class="penalty-form" id="penalty-form">
+        <div style="font-size:13px; font-weight:600; color:var(--accent2); margin-bottom:12px;">🥅 Pronostico Rigori</div>
+        <p style="font-size:12px; color:var(--text-dim); margin-bottom:12px;">Hai pronosticato pareggio — inserisci il risultato ai rigori (es. 5-3)</p>
+        <div class="result-inputs">
+          <input type="number" class="form-input" id="pen-home" min="0" max="20" placeholder="0">
+          <div class="result-sep">pen.</div>
+          <input type="number" class="form-input" id="pen-away" min="0" max="20" placeholder="0">
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label class="form-label">Marcatori rigori (uno per riga)</label>
+          <textarea class="form-input" id="pen-scorers" rows="4" placeholder="Pirlo&#10;Materazzi&#10;De Rossi&#10;..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('pron-modal')">Annulla</button>
+      <button class="btn btn-primary" onclick="submitPronostico()">💾 Salva pronostico</button>
+    </div>
+  </div>
+</div>
+
+<!-- VINCENTE FINALE MODAL -->
+<div class="modal-overlay" id="winner-modal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <div class="modal-title">🏆 Vincente Finale</div>
+      <button class="modal-close" onclick="closeModal('winner-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px; color:var(--text-dim); margin-bottom:20px; line-height:1.6;">
+        Inserisci la squadra che pensi vincerà il Mondiale 2026. Il pronostico resterà segreto fino a 1 minuto dopo l'inizio del primo sedicesimo. Non potrai modificarlo dopo quella data.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Squadra vincitrice</label>
+        <input type="text" class="form-input" id="winner-team-input" placeholder="es. Brasile, Argentina, Francia...">
+      </div>
+      <div id="winner-current-display" style="display:none; margin-top:12px;">
+        <div class="rule-note info">
+          <span class="icon">✅</span>
+          <span>Hai già inserito: <strong id="winner-current-team"></strong> — puoi modificarlo fino alla chiusura.</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('winner-modal')">Annulla</button>
+      <button class="btn btn-primary" onclick="saveWinner()">🏆 Salva pronostico</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN RESULT MODAL -->
+<div class="modal-overlay" id="admin-result-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">⚙️ Inserisci Risultato</div>
+      <button class="modal-close" onclick="closeModal('admin-result-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center; font-size:18px; font-weight:600; margin-bottom:20px" id="admin-match-header"></div>
+
+      <div class="form-group">
+        <label class="form-label">Risultato finale (90 min)</label>
+        <div class="result-inputs">
+          <input type="number" class="form-input" id="ar-home" min="0" max="30" placeholder="0">
+          <div class="result-sep">—</div>
+          <input type="number" class="form-input" id="ar-away" min="0" max="30" placeholder="0">
+        </div>
+      </div>
+
+      <div class="form-group" id="ar-penalty-group" style="display:none">
+        <label class="form-label">Risultato rigori</label>
+        <div class="result-inputs">
+          <input type="number" class="form-input" id="ar-pen-home" min="0" max="20" placeholder="0">
+          <div class="result-sep">pen.</div>
+          <input type="number" class="form-input" id="ar-pen-away" min="0" max="20" placeholder="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Marcatori (con tipo)</label>
+        <div id="ar-scorers-list">
+          <div class="scorer-item">
+            <input type="text" class="form-input" placeholder="Nome giocatore">
+            <select class="form-input" style="width:auto; padding:10px 8px">
+              <option value="action">Azione</option>
+              <option value="penalty">Rigore</option>
+            </select>
+            <select class="form-input" style="width:auto; padding:10px 8px">
+              <option value="home">Casa</option>
+              <option value="away">Ospite</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="addScorerRow()">+ Aggiungi marcatore</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('admin-result-modal')">Annulla</button>
+      <button class="btn btn-primary" onclick="saveAdminResult()">✅ Calcola punteggi</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const STATE = {
+  currentUser: null,
+  isAdmin: false,
+  users: JSON.parse(localStorage.getItem('twittao_users') || '{}'),
+  pronostici: JSON.parse(localStorage.getItem('twittao_pronostici') || '{}'),
+  results: JSON.parse(localStorage.getItem('twittao_results') || '{}'),
+  winners: JSON.parse(localStorage.getItem('twittao_winners') || '{}'),
+  scores: JSON.parse(localStorage.getItem('twittao_scores') || '{}'),
+  winnerRevealed: JSON.parse(localStorage.getItem('twittao_winner_revealed') || 'false'),
+  phase: 'gironi',
+  currentMatch: null,
+  isKnockout: false,
+};
+
+// Demo matches
+const MATCHES = [
+  { id:'m1', home:'🇧🇷 Brasile', away:'🇩🇪 Germania', date:'2026-06-12', time:'21:00', phase:'gironi', group:'A' },
+  { id:'m2', home:'🇫🇷 Francia', away:'🇦🇷 Argentina', date:'2026-06-12', time:'18:00', phase:'gironi', group:'B' },
+  { id:'m3', home:'🇪🇸 Spagna', away:'🇵🇹 Portogallo', date:'2026-06-13', time:'21:00', phase:'gironi', group:'C' },
+];
+
+const KNOCKOUT_TEMPLATE = [
+  { round: 'Sedicesimi', pts: 40, matches: Array(8).fill(null).map((_,i)=>({id:`r16_${i}`,home:'TBD',away:'TBD'})) },
+  { round: 'Ottavi', pts: 50, matches: Array(4).fill(null).map((_,i)=>({id:`r8_${i}`,home:'TBD',away:'TBD'})) },
+  { round: 'Quarti', pts: 60, matches: Array(2).fill(null).map((_,i)=>({id:`qf_${i}`,home:'TBD',away:'TBD'})) },
+  { round: 'Semifinali', pts: 70, matches: [{id:'sf_0',home:'TBD',away:'TBD'},{id:'sf_1',home:'TBD',away:'TBD'}] },
+  { round: 'Finale', pts: 80, matches: [{id:'final',home:'TBD',away:'TBD'}] },
+];
+
+// ============================================================
+// SAVE / LOAD
+// ============================================================
+function save() {
+  localStorage.setItem('twittao_users', JSON.stringify(STATE.users));
+  localStorage.setItem('twittao_pronostici', JSON.stringify(STATE.pronostici));
+  localStorage.setItem('twittao_results', JSON.stringify(STATE.results));
+  localStorage.setItem('twittao_winners', JSON.stringify(STATE.winners));
+  localStorage.setItem('twittao_scores', JSON.stringify(STATE.scores));
+  localStorage.setItem('twittao_winner_revealed', JSON.stringify(STATE.winnerRevealed));
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showSection(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById(`s-${name}`);
+  if (el) el.classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (name === 'classifica') renderLeaderboard();
+  if (name === 'eliminatorie') renderKnockout();
+  if (name === 'admin') renderAdmin();
+  if (name === 'pronostici') renderPronostici();
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function openAuthModal(tab) {
+  switchAuthTab(tab);
+  document.getElementById('auth-modal').classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function switchAuthTab(tab) {
+  ['login','register','forgot'].forEach(t => {
+    document.getElementById(`form-${t}`).classList.remove('active');
+    const tabEl = document.getElementById(`tab-${t}`);
+    if (tabEl) tabEl.classList.remove('active');
+  });
+  document.getElementById(`form-${tab}`).classList.add('active');
+  const tabEl = document.getElementById(`tab-${tab}`);
+  if (tabEl) tabEl.classList.add('active');
+}
+
+function showForgotPassword() {
+  document.getElementById('form-login').classList.remove('active');
+  document.getElementById('tab-login').classList.remove('active');
+  document.getElementById('form-forgot').classList.add('active');
+}
+
+function doLogin() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if (!user || !pass) { toast('Inserisci username e password', 'error'); return; }
+  const u = Object.values(STATE.users).find(u => (u.username === user || u.email === user) && u.password === pass);
+  if (!u) { toast('Credenziali errate', 'error'); return; }
+  loginAs(u);
+  closeModal('auth-modal');
+  toast(`Bentornato, ${u.username}! 👋`, 'success');
+}
+
+function doRegister() {
+  const user = document.getElementById('reg-user').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+  if (!user || !email || !pass) { toast('Compila tutti i campi', 'error'); return; }
+  if (pass !== pass2) { toast('Le password non coincidono', 'error'); return; }
+  if (pass.length < 6) { toast('Password troppo corta (min 6 caratteri)', 'error'); return; }
+  if (Object.values(STATE.users).find(u => u.username === user)) { toast('Username già in uso', 'error'); return; }
+  if (Object.values(STATE.users).find(u => u.email === email)) { toast('Email già registrata', 'error'); return; }
+  const id = 'u_' + Date.now();
+  STATE.users[id] = { id, username: user, email, password: pass, isAdmin: Object.keys(STATE.users).length === 0, registeredAt: new Date().toISOString() };
+  save();
+  loginAs(STATE.users[id]);
+  closeModal('auth-modal');
+  toast(`Account creato! Benvenuto, ${user}! 🎉`, 'success');
+}
+
+function doForgotPassword() {
+  const email = document.getElementById('forgot-email').value.trim();
+  if (!email) { toast('Inserisci la tua email', 'error'); return; }
+  const u = Object.values(STATE.users).find(u => u.email === email);
+  if (!u) { toast('Email non trovata', 'error'); return; }
+  // In a real app, send email. Here we show a placeholder
+  toast(`✉️ Istruzioni inviate a ${email} (funzionalità demo)`, 'info');
+  switchAuthTab('login');
+}
+
+function loginAs(u) {
+  STATE.currentUser = u;
+  STATE.isAdmin = u.isAdmin === true;
+  document.getElementById('auth-buttons').style.display = 'none';
+  document.getElementById('user-pill').style.display = 'flex';
+  document.getElementById('user-name-pill').textContent = u.username;
+  document.getElementById('user-avatar').textContent = u.username[0].toUpperCase();
+  if (STATE.isAdmin) {
+    document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'block');
+  }
+  updateStats();
+  checkWinnerState();
+}
+
+// ============================================================
+// PHASE TABS
+// ============================================================
+function showPhase(name, btn) {
+  document.querySelectorAll('.phase-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.phase-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(`phase-${name}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function updateStats() {
+  document.getElementById('stat-users').textContent = Object.keys(STATE.users).length;
+  const today = new Date().toDateString();
+  let todayCount = 0;
+  Object.values(STATE.pronostici).forEach(matchProns => {
+    Object.values(matchProns).forEach(p => {
+      if (p.submittedAt && new Date(p.submittedAt).toDateString() === today) todayCount++;
+    });
+  });
+  document.getElementById('stat-today').textContent = todayCount;
+
+  const now = new Date();
+  const upcoming = MATCHES.filter(m => new Date(`${m.date}T${m.time}`) > now).sort((a,b)=>new Date(`${a.date}T${a.time}`)-new Date(`${b.date}T${b.time}`))[0];
+  if (upcoming) {
+    const d = new Date(`${upcoming.date}T${upcoming.time}`);
+    const diff = d - now;
+    const h = Math.floor(diff/3600000);
+    document.getElementById('stat-next').textContent = h < 24 ? `${h}h` : `${Math.floor(h/24)}g`;
+    document.getElementById('stat-next-teams').textContent = `${upcoming.home} vs ${upcoming.away}`;
+  } else {
+    document.getElementById('stat-next').textContent = '—';
+    document.getElementById('stat-next-teams').textContent = 'nessuna partita';
+  }
+
+  if (STATE.currentUser) {
+    const pts = STATE.scores[STATE.currentUser.id] || 0;
+    document.getElementById('stat-my-pts').textContent = pts;
+    const rank = getRank(STATE.currentUser.id);
+    document.getElementById('stat-my-rank').textContent = `#${rank} in classifica`;
+  }
+
+  renderUpcomingMatches();
+}
+
+function getRank(userId) {
+  const sorted = Object.keys(STATE.scores).sort((a,b)=>(STATE.scores[b]||0)-(STATE.scores[a]||0));
+  const idx = sorted.indexOf(userId);
+  return idx === -1 ? Object.keys(STATE.users).length : idx + 1;
+}
+
+// ============================================================
+// UPCOMING MATCHES
+// ============================================================
+function renderUpcomingMatches() {
+  const container = document.getElementById('upcoming-matches');
+  const now = new Date();
+  const upcoming = MATCHES.filter(m => new Date(`${m.date}T${m.time}`) > new Date(now.getTime() - 7200000));
+
+  if (!upcoming.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><h3>Nessuna partita imminente</h3></div>`;
+    return;
+  }
+
+  container.innerHTML = upcoming.map(m => {
+    const matchTime = new Date(`${m.date}T${m.time}`);
+    const isOpen = now < new Date(matchTime - 60000);
+    const isPast = now > matchTime;
+    const result = STATE.results[m.id];
+    const status = isPast ? 'closed' : (isOpen ? 'open' : 'closed');
+    const statusLabel = isPast && result ? `${result.home}-${result.away}` : (isOpen ? 'Aperto' : 'Chiuso');
+    const userPron = STATE.currentUser && STATE.pronostici[m.id]?.[STATE.currentUser.id];
+
+    return `<div class="match-card">
+      <div class="match-team">
+        <span class="team-flag">${m.home.split(' ')[0]}</span>
+        <span class="team-name">${m.home.split(' ').slice(1).join(' ')}</span>
+      </div>
+      <div class="match-center">
+        <div class="match-time">${m.time}</div>
+        <div class="match-date">${formatDate(m.date)}</div>
+        <div class="match-status status-${status} match-score">
+          ${isPast && result ? `${result.home}—${result.away}` : '—'}
+        </div>
+        <div style="margin-top:4px">
+          ${isOpen && STATE.currentUser ? `<button class="btn btn-primary btn-sm" onclick="openPronosticoModal('${m.id}', '${m.home}', '${m.away}', '${m.phase}')">
+            ${userPron ? '✏️ Modifica' : '⚽ Pronostica'}
+          </button>` : `<span class="pill pill-${status === 'open' ? 'green' : 'red'}">${statusLabel}</span>`}
+        </div>
+      </div>
+      <div class="match-team right">
+        <span class="team-flag">${m.away.split(' ')[0]}</span>
+        <span class="team-name">${m.away.split(' ').slice(1).join(' ')}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function formatDate(d) {
+  return new Date(d).toLocaleDateString('it-IT', { day:'numeric', month:'short' });
+}
+
+function formatDateTime(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleString('it-IT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+
+// ============================================================
+// PRONOSTICO
+// ============================================================
+let selectedSign = null;
+let currentMatchId = null;
+let currentMatchIsKO = false;
+
+function openPronosticoModal(matchId, home, away, phase) {
+  if (!STATE.currentUser) { openAuthModal('login'); return; }
+  currentMatchId = matchId;
+  currentMatchIsKO = ['sedicesimi','ottavi','quarti','semifinali','finale'].includes(phase);
+  selectedSign = null;
+
+  document.getElementById('pron-modal-title').textContent = `Pronostico — ${phase.toUpperCase()}`;
+  document.getElementById('pron-match-header').textContent = `${home}  vs  ${away}`;
+  document.querySelectorAll('.sign-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('score-home').value = '';
+  document.getElementById('score-away').value = '';
+  document.getElementById('pron-scorer').value = '';
+  document.getElementById('penalty-form').classList.remove('show');
+  document.getElementById('pen-home').value = '';
+  document.getElementById('pen-away').value = '';
+  document.getElementById('pen-scorers').value = '';
+
+  const existing = STATE.pronostici[matchId]?.[STATE.currentUser.id];
+  if (existing) {
+    selectSign(existing.sign);
+    if (existing.scoreHome !== undefined) document.getElementById('score-home').value = existing.scoreHome;
+    if (existing.scoreAway !== undefined) document.getElementById('score-away').value = existing.scoreAway;
+    if (existing.scorer) document.getElementById('pron-scorer').value = existing.scorer;
+    if (existing.penHome !== undefined) { document.getElementById('pen-home').value = existing.penHome; document.getElementById('pen-away').value = existing.penAway; }
+    if (existing.penScorers) document.getElementById('pen-scorers').value = existing.penScorers;
+  }
+
+  document.getElementById('pron-modal').classList.add('open');
+}
+
+function selectSign(s) {
+  selectedSign = s;
+  document.querySelectorAll('.sign-btn').forEach(b => {
+    b.classList.toggle('selected', b.textContent.trim() === s);
+  });
+  if (currentMatchIsKO && s === 'X') {
+    document.getElementById('penalty-form').classList.add('show');
+  } else {
+    document.getElementById('penalty-form').classList.remove('show');
+  }
+}
+
+function submitPronostico() {
+  if (!selectedSign) { toast('Seleziona un segno (1, X, 2)', 'error'); return; }
+  if (!currentMatchId) return;
+  if (currentMatchIsKO && selectedSign === 'X') {
+    const ph = document.getElementById('pen-home').value;
+    const pa = document.getElementById('pen-away').value;
+    if (!ph || !pa) { toast('Inserisci il risultato ai rigori', 'error'); return; }
+  }
+  const now = new Date().toISOString();
+  if (!STATE.pronostici[currentMatchId]) STATE.pronostici[currentMatchId] = {};
+  STATE.pronostici[currentMatchId][STATE.currentUser.id] = {
+    userId: STATE.currentUser.id,
+    username: STATE.currentUser.username,
+    sign: selectedSign,
+    scoreHome: document.getElementById('score-home').value,
+    scoreAway: document.getElementById('score-away').value,
+    scorer: document.getElementById('pron-scorer').value.trim(),
+    penHome: document.getElementById('pen-home').value,
+    penAway: document.getElementById('pen-away').value,
+    penScorers: document.getElementById('pen-scorers').value.trim(),
+    submittedAt: now,
+  };
+  save();
+  closeModal('pron-modal');
+  toast('✅ Pronostico salvato!', 'success');
+  renderUpcomingMatches();
+  updateStats();
+}
+
+// ============================================================
+// PRONOSTICI SECTION
+// ============================================================
+function renderPronostici() {
+  const container = document.getElementById('pronostici-content');
+  if (!STATE.currentUser) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🔐</div><h3>Accedi per vedere i tuoi pronostici</h3></div>`;
+    return;
+  }
+  const uid = STATE.currentUser.id;
+  const myProns = [];
+  MATCHES.forEach(m => {
+    const p = STATE.pronostici[m.id]?.[uid];
+    if (p) myProns.push({ match: m, pron: p });
+  });
+
+  if (!myProns.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">⚽</div><h3>Nessun pronostico</h3><p>Inserisci il tuo primo pronostico dalla sezione Home</p></div>`;
+    return;
+  }
+
+  container.innerHTML = myProns.map(({ match: m, pron: p }) => {
+    const signClass = { '1': 'sign-1', 'X': 'sign-x', '2': 'sign-2' }[p.sign] || '';
+    return `<div class="pronostico-list-item">
+      <div>
+        <div style="font-size:11px; color:var(--text-dimmer); font-family:'DM Mono',monospace;">${formatDate(m.date)} ${m.time}</div>
+        <div style="font-weight:600; font-size:14px; margin-top:2px">${m.home} vs ${m.away}</div>
+        ${p.scorer ? `<div style="font-size:12px; color:var(--text-dim); margin-top:3px">⚽ Marcatore: ${p.scorer}</div>` : ''}
+        ${p.penHome ? `<div style="font-size:12px; color:var(--accent2); margin-top:2px">🥅 Rigori: ${p.penHome}-${p.penAway}</div>` : ''}
+      </div>
+      <div style="text-align:right; margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:6px">
+        <span class="pron-sign ${signClass}">${p.sign}</span>
+        ${p.scoreHome !== '' && p.scoreAway !== '' ? `<span style="font-family:'DM Mono',monospace; font-size:13px">${p.scoreHome}-${p.scoreAway}</span>` : ''}
+        <span class="pron-time">🕐 ${formatDateTime(p.submittedAt)}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// LEADERBOARD
+// ============================================================
+function renderLeaderboard() {
+  const container = document.getElementById('lb-rows');
+  const users = Object.values(STATE.users);
+  if (!users.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">📊</div><h3>Nessun partecipante</h3></div>`;
+    return;
+  }
+  const sorted = users.map(u => ({ ...u, pts: STATE.scores[u.id] || 0 })).sort((a,b)=>b.pts-a.pts);
+  const medals = ['🥇','🥈','🥉'];
+  const rankClass = ['gold','silver','bronze'];
+  container.innerHTML = sorted.map((u, i) => {
+    const isMe = STATE.currentUser && u.id === STATE.currentUser.id;
+    return `<div class="lb-row ${isMe ? 'me' : ''}">
+      <div class="lb-rank ${rankClass[i] || ''}">${medals[i] || i+1}</div>
+      <div class="lb-name">${u.username}${isMe ? '<span class="lb-you">TU</span>' : ''}</div>
+      <div class="lb-winner" style="font-size:12px; color:var(--text-dimmer)">${STATE.winnerRevealed && STATE.winners[u.id] ? `🏆 ${STATE.winners[u.id].team}` : ''}</div>
+      <div class="lb-pts">${u.pts} pt</div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// KNOCKOUT BRACKET
+// ============================================================
+function renderKnockout() {
+  const grid = document.getElementById('knockout-grid');
+  grid.innerHTML = KNOCKOUT_TEMPLATE.map(round => `
+    <div class="ko-round">
+      <div class="ko-round-title">${round.round}<br><span style="font-size:10px;color:var(--accent)">${round.pts}pt</span></div>
+      ${round.matches.map(m => {
+        const result = STATE.results[m.id];
+        const homeW = result && parseInt(result.home) > parseInt(result.away);
+        const awayW = result && parseInt(result.away) > parseInt(result.home);
+        return `<div class="ko-match" onclick="handleKOClick('${m.id}', '${m.home}', '${m.away}', '${round.round.toLowerCase()}')">
+          <div class="ko-team ${homeW ? 'winner' : ''}">
+            <span>${m.home === 'TBD' ? '<span class="ko-tbd">Da definire</span>' : m.home}</span>
+            <span class="ko-team-score">${result ? result.home : ''}</span>
+          </div>
+          <div class="ko-team ${awayW ? 'winner' : ''}">
+            <span>${m.away === 'TBD' ? '<span class="ko-tbd">Da definire</span>' : m.away}</span>
+            <span class="ko-team-score">${result ? result.away : ''}</span>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  `).join('');
+}
+
+function handleKOClick(matchId, home, away, phase) {
+  if (home === 'TBD' || away === 'TBD') { toast('Le squadre non sono ancora definite', 'info'); return; }
+  openPronosticoModal(matchId, home, away, phase);
+}
+
+// ============================================================
+// VINCENTE FINALE
+// ============================================================
+function checkWinnerState() {
+  const btn = document.getElementById('winner-btn');
+  const uid = STATE.currentUser?.id;
+
+  // Check if we should reveal (simplified: check winnerRevealed flag)
+  if (STATE.winnerRevealed) {
+    revealAllWinners();
+    if (btn) { btn.textContent = '🔓 Rivelato'; btn.disabled = true; }
+    return;
+  }
+
+  if (!STATE.currentUser) {
+    document.getElementById('winner-status-text').textContent = 'Accedi per inserire la tua previsione';
+    if (btn) btn.textContent = 'Accedi';
+    if (btn) btn.onclick = () => openAuthModal('login');
+    return;
+  }
+
+  const myWinner = STATE.winners[uid];
+  if (myWinner) {
+    document.getElementById('winner-submitted-info').style.display = 'block';
+    document.getElementById('winner-locked-msg').style.display = 'none';
+    document.getElementById('winner-team-display').textContent = myWinner.team;
+    document.getElementById('winner-submitted-at').textContent = `🕐 ${formatDateTime(myWinner.submittedAt)}`;
+    if (btn) btn.textContent = '✏️ Modifica';
+  } else {
+    document.getElementById('winner-submitted-info').style.display = 'none';
+    document.getElementById('winner-locked-msg').style.display = 'flex';
+    document.getElementById('winner-status-text').textContent = 'Inserisci il tuo pronostico sulla vincente finale';
+    if (btn) btn.textContent = 'Inserisci';
+  }
+}
+
+function openWinnerModal() {
+  if (!STATE.currentUser) { openAuthModal('login'); return; }
+  if (STATE.winnerRevealed) { toast('I pronostici sulla vincente finale sono stati rivelati', 'info'); return; }
+  const existing = STATE.winners[STATE.currentUser.id];
+  document.getElementById('winner-team-input').value = existing?.team || '';
+  if (existing) {
+    document.getElementById('winner-current-display').style.display = 'block';
+    document.getElementById('winner-current-team').textContent = existing.team;
+  } else {
+    document.getElementById('winner-current-display').style.display = 'none';
+  }
+  document.getElementById('winner-modal').classList.add('open');
+}
+
+function saveWinner() {
+  const team = document.getElementById('winner-team-input').value.trim();
+  if (!team) { toast('Inserisci una squadra', 'error'); return; }
+  STATE.winners[STATE.currentUser.id] = { team, submittedAt: new Date().toISOString(), username: STATE.currentUser.username };
+  save();
+  closeModal('winner-modal');
+  checkWinnerState();
+  toast(`🏆 Pronostico vincente finale salvato: ${team}`, 'success');
+}
+
+function revealAllWinners() {
+  const list = document.getElementById('winner-list-container');
+  const container = document.getElementById('winner-public-list');
+  const winners = Object.values(STATE.winners);
+  if (!winners.length) return;
+  container.style.display = 'block';
+  list.innerHTML = winners.map(w => `
+    <div class="pronostico-list-item" style="padding:10px 14px">
+      <div style="font-weight:600">${w.username}</div>
+      <div style="flex:1; margin-left:12px; color:var(--accent); font-weight:600">🏆 ${w.team}</div>
+      <div style="font-size:11px; color:var(--text-dimmer); font-family:'DM Mono',monospace">${formatDateTime(w.submittedAt)}</div>
+    </div>
+  `).join('');
+}
+
+function forceRevealWinner() {
+  if (!confirm('Sei sicuro di voler rivelare ora tutti i pronostici sulla vincente finale?')) return;
+  STATE.winnerRevealed = true;
+  save();
+  revealAllWinners();
+  checkWinnerState();
+  renderLeaderboard();
+  toast('🔓 Vincente finale rivelata a tutti!', 'success');
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function renderAdmin() {
+  if (!STATE.isAdmin) return;
+
+  // Results
+  const grid = document.getElementById('admin-results-grid');
+  if (!MATCHES.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">⚽</div><h3>Nessuna partita</h3></div>`;
+  } else {
+    grid.innerHTML = MATCHES.map(m => {
+      const result = STATE.results[m.id];
+      return `<div class="admin-card">
+        <div class="admin-card-title">⚽ ${m.home} vs ${m.away}</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-bottom:12px">${formatDate(m.date)} ${m.time}</div>
+        ${result ? `<div style="text-align:center; font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--accent); margin-bottom:10px">${result.home}—${result.away}</div>` : ''}
+        <button class="btn btn-primary btn-sm" onclick="openAdminResult('${m.id}','${m.home}','${m.away}')">
+          ${result ? '✏️ Modifica risultato' : '⚙️ Inserisci risultato'}
+        </button>
+      </div>`;
+    }).join('');
+  }
+
+  // Users
+  const usersList = document.getElementById('admin-users-list');
+  const users = Object.values(STATE.users);
+  if (!users.length) {
+    usersList.innerHTML = `<div class="empty-state" style="padding:20px"><h3>Nessun utente</h3></div>`;
+  } else {
+    usersList.innerHTML = users.map(u => `
+      <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border)">
+        <div class="avatar" style="width:32px;height:32px;font-size:13px">${u.username[0].toUpperCase()}</div>
+        <div style="flex:1">
+          <div style="font-weight:600; font-size:13px">${u.username} ${u.isAdmin ? '<span class="pill pill-red">ADMIN</span>' : ''}</div>
+          <div style="font-size:11px; color:var(--text-dimmer)">${u.email}</div>
+        </div>
+        <div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--accent)">${STATE.scores[u.id] || 0}pt</div>
+      </div>
+    `).join('');
+  }
+
+  // Winner admin
+  const winnerAdminList = document.getElementById('admin-winner-list');
+  const winners = Object.values(STATE.winners);
+  if (!winners.length) {
+    winnerAdminList.innerHTML = `<div style="font-size:13px; color:var(--text-dimmer)">Nessun pronostico inserito</div>`;
+  } else {
+    winnerAdminList.innerHTML = winners.map(w => `
+      <div style="padding:8px 12px; background:var(--surface2); border-radius:6px; margin-bottom:6px; font-size:13px; display:flex; justify-content:space-between">
+        <span><strong>${w.username}</strong> → ${STATE.winnerRevealed ? w.team : '🔒 nascosto'}</span>
+        <span style="color:var(--text-dimmer); font-family:'DM Mono',monospace; font-size:11px">${formatDateTime(w.submittedAt)}</span>
+      </div>
+    `).join('');
+  }
+}
+
+let adminMatchId = null;
+
+function openAdminResult(matchId, home, away) {
+  adminMatchId = matchId;
+  document.getElementById('admin-match-header').textContent = `${home} vs ${away}`;
+  const existing = STATE.results[matchId];
+  document.getElementById('ar-home').value = existing?.home || '';
+  document.getElementById('ar-away').value = existing?.away || '';
+  document.getElementById('ar-pen-home').value = existing?.penHome || '';
+  document.getElementById('ar-pen-away').value = existing?.penAway || '';
+
+  const isKO = MATCHES.find(m => m.id === matchId)?.phase !== 'gironi';
+  document.getElementById('ar-penalty-group').style.display = isKO ? 'block' : 'none';
+
+  // Reset scorers
+  document.getElementById('ar-scorers-list').innerHTML = `
+    <div class="scorer-item">
+      <input type="text" class="form-input" placeholder="Nome giocatore">
+      <select class="form-input" style="width:auto;padding:10px 8px"><option value="action">Azione</option><option value="penalty">Rigore</option></select>
+      <select class="form-input" style="width:auto;padding:10px 8px"><option value="home">Casa</option><option value="away">Ospite</option></select>
+    </div>`;
+
+  document.getElementById('admin-result-modal').classList.add('open');
+}
+
+function addScorerRow() {
+  const list = document.getElementById('ar-scorers-list');
+  const div = document.createElement('div');
+  div.className = 'scorer-item';
+  div.innerHTML = `
+    <input type="text" class="form-input" placeholder="Nome giocatore">
+    <select class="form-input" style="width:auto;padding:10px 8px"><option value="action">Azione</option><option value="penalty">Rigore</option></select>
+    <select class="form-input" style="width:auto;padding:10px 8px"><option value="home">Casa</option><option value="away">Ospite</option></select>`;
+  list.appendChild(div);
+}
+
+function saveAdminResult() {
+  const home = parseInt(document.getElementById('ar-home').value);
+  const away = parseInt(document.getElementById('ar-away').value);
+  if (isNaN(home) || isNaN(away)) { toast('Inserisci il risultato', 'error'); return; }
+
+  const scorerRows = document.querySelectorAll('#ar-scorers-list .scorer-item');
+  const scorers = [];
+  scorerRows.forEach(row => {
+    const inputs = row.querySelectorAll('input, select');
+    const name = inputs[0].value.trim();
+    const type = inputs[1].value;
+    const team = inputs[2].value;
+    if (name) scorers.push({ name, type, team });
+  });
+
+  STATE.results[adminMatchId] = {
+    home, away,
+    penHome: document.getElementById('ar-pen-home').value,
+    penAway: document.getElementById('ar-pen-away').value,
+    scorers,
+    insertedAt: new Date().toISOString(),
+  };
+  save();
+  calculatePoints(adminMatchId);
+  closeModal('admin-result-modal');
+  toast('✅ Risultato salvato e punteggi calcolati!', 'success');
+  renderUpcomingMatches();
+  renderAdmin();
+}
+
+// ============================================================
+// POINTS CALCULATION
+// ============================================================
+function calculatePoints(matchId) {
+  const result = STATE.results[matchId];
+  const match = MATCHES.find(m => m.id === matchId);
+  if (!result || !match) return;
+  const prons = STATE.pronostici[matchId] || {};
+  const N = Object.keys(prons).length;
+  if (!N) return;
+
+  const phases = { gironi:40, sedicesimi:40, ottavi:50, quarti:60, semifinali:70, finale:80 };
+  const POT = phases[match.phase] || 40;
+
+  const actualSign = result.home > result.away ? '1' : (result.home < result.away ? '2' : 'X');
+
+  Object.values(prons).forEach(pron => {
+    let pts = 0;
+    const signOk = pron.sign === actualSign;
+    const resultOk = signOk && pron.scoreHome == result.home && pron.scoreAway == result.away;
+
+    if (match.phase === 'gironi') {
+      if (resultOk) pts = (POT / N) * 2;
+      else if (signOk) pts = POT / N;
+    } else {
+      const rigsOk = actualSign === 'X' && pron.penHome == result.penHome && pron.penAway == result.penAway;
+      if (rigsOk) pts = (POT / N) * 3;
+      else if (resultOk) pts = (POT / N) * 2;
+      else if (signOk) pts = POT / N;
+    }
+
+    // Marcatore bonus
+    if (signOk && pron.scorer) {
+      const scorerMatch = result.scorers?.find(s => s.name.toLowerCase() === pron.scorer.toLowerCase());
+      if (scorerMatch) {
+        const bonus = scorerMatch.type === 'action' ? (match.phase === 'gironi' ? 2 : 4) : (match.phase === 'gironi' ? 1 : 2);
+        pts += bonus;
+      }
+    }
+
+    pts = Math.round(pts * 10) / 10;
+    STATE.scores[pron.userId] = (STATE.scores[pron.userId] || 0) + pts;
+  });
+
+  save();
+  updateStats();
+}
+
+// ============================================================
+// BACKUP
+// ============================================================
+function exportBackup() {
+  const data = {
+    exported: new Date().toISOString(),
+    users: STATE.users,
+    pronostici: STATE.pronostici,
+    results: STATE.results,
+    winners: STATE.winners,
+    scores: STATE.scores,
+    winnerRevealed: STATE.winnerRevealed,
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `twittao26_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('✅ Backup scaricato!', 'success');
+}
+
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!confirm('Importare questo backup? I dati attuali verranno sovrascritti.')) return;
+      if (data.users) STATE.users = data.users;
+      if (data.pronostici) STATE.pronostici = data.pronostici;
+      if (data.results) STATE.results = data.results;
+      if (data.winners) STATE.winners = data.winners;
+      if (data.scores) STATE.scores = data.scores;
+      if (data.winnerRevealed !== undefined) STATE.winnerRevealed = data.winnerRevealed;
+      save();
+      toast('✅ Backup importato!', 'success');
+      updateStats();
+    } catch {
+      toast('File non valido', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => toast('Link copiato!', 'success')).catch(() => toast('Impossibile copiare', 'error'));
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg, type = 'info') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+// ============================================================
+// CLOSE ON OVERLAY CLICK
+// ============================================================
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+updateStats();
+renderKnockout();
+
+// Auto-check winner reveal every minute
+setInterval(() => {
+  // In a real app this would check against the actual first R16 match start time
+  checkWinnerState();
+}, 60000);
+
+// Load session
+const savedSession = sessionStorage.getItem('twittao_session');
+if (savedSession) {
+  try {
+    const uid = JSON.parse(savedSession);
+    const u = STATE.users[uid];
+    if (u) loginAs(u);
+  } catch {}
+}
+</script>
+</body>
+</html>
